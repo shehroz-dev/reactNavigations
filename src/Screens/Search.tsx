@@ -1,14 +1,21 @@
 import { StyleSheet, Text, View, TextInput, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions } from '@react-navigation/native';
 import LanguageScreen from '../Screens/LanguageScreen';
 const Search = () => {
-   const navigation = useNavigation();
-        
-          const handleClose = () => {
-            navigation.navigate('LanguageScreen');
-          };
+    const navigation = useNavigation<any>();
+     
+       const navigateToLanguageScreen = () => {
+         navigation.dispatch(
+           StackActions.push('ScreenStack', {
+             screen: 'Screens',
+             params: {
+               component: LanguageScreen,
+             },
+           }),
+         );
+       };
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Discover Attractions</Text>
@@ -44,7 +51,7 @@ const Search = () => {
       </ScrollView>
 
       {/* Language Button at the end */}
-      <TouchableOpacity onPress={handleClose} style={styles.languageButton}>
+      <TouchableOpacity onPress={navigateToLanguageScreen} style={styles.languageButton}>
         <Text style={styles.languageButtonText} >Language</Text>
       </TouchableOpacity>
     </SafeAreaView>

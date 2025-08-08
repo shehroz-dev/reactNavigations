@@ -1,10 +1,19 @@
-// FeedDetailModal.js
 import { StyleSheet, Text, View, TouchableOpacity, Dimensions } from 'react-native';
 import React from 'react';
+import { useNavigation } from '@react-navigation/native'; 
 
 const { width } = Dimensions.get('window');
 
-const FeedDetailModal = ({ navigation }) => {
+const FeedDetailModal = () => {
+  const navigation = useNavigation(); 
+  const handleClose = () => {
+    if (navigation && navigation.goBack) {
+      navigation.goBack();
+    } else {
+      console.warn("Navigation is not available. Make sure this screen is inside a Navigation container.");
+    }
+  };
+
   return (
     <View style={styles.overlay}>
       <View style={styles.modalContent}>
@@ -15,7 +24,7 @@ const FeedDetailModal = ({ navigation }) => {
 
         <TouchableOpacity
           style={styles.button}
-          onPress={() => navigation.goBack()} // close the modal
+          onPress={handleClose} 
         >
           <Text style={styles.buttonText}>Close Feed Detail</Text>
         </TouchableOpacity>

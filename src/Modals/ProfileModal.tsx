@@ -1,13 +1,20 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions} from '@react-navigation/native';
 import ProfileDetails from './ProfileDetails';
 const ProfileModal = () => {
-  const navigation = useNavigation();
-  const handleClose = () => {
-    
-    navigation.navigate('ProfileDetails');
-  };
+  const navigation = useNavigation<any>();
+ 
+   const openModal = () => {
+     navigation.dispatch(
+       StackActions.push('ModalStack', {
+         screen: 'Modals',
+         params: {
+           component: ProfileDetails,
+         },
+       }),
+     );
+   };
 
   return (
     <View style={styles.container}>
@@ -34,7 +41,7 @@ const ProfileModal = () => {
           <Text style={styles.value}>Lahore, Pakistan</Text>
         </View>
 
-        <TouchableOpacity style={styles.button} onPress={handleClose}>
+        <TouchableOpacity style={styles.button} onPress={openModal}>
           <Text style={styles.buttonText}>ProfileDetails</Text>
         </TouchableOpacity>
       </View>

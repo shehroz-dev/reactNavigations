@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions } from '@react-navigation/native';
 import CountryScreen from '../Screens/CountryScreen';
 const languageData = [
   {
@@ -15,10 +15,18 @@ const languageData = [
 ];
 
 const LanguageScreen = () => {
-  const navigation = useNavigation();
-const handleClose = () => {
-    navigation.navigate('CountryScreen');
-  };
+  const navigation = useNavigation<any>();
+     
+       const navigateToCountryScreen = () => {
+         navigation.dispatch(
+           StackActions.push('ScreenStack', {
+             screen: 'Screens',
+             params: {
+               component: CountryScreen,
+             },
+           }),
+         );
+       };
   return (
     <ScrollView contentContainerStyle={styles.scrollContent} style={styles.container}>
       {languageData.map((item, index) => (
@@ -30,7 +38,7 @@ const handleClose = () => {
 
       {/* Button at the end */}
       <View style={styles.buttonWrapper}>
-        <TouchableOpacity  onPress={handleClose}
+        <TouchableOpacity  onPress={navigateToCountryScreen}
           style={styles.button}
          
         >

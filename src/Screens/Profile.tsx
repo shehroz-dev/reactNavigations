@@ -2,13 +2,20 @@ import { StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-nati
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ProfileModal from '../Modals/ProfileModal';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions } from '@react-navigation/native';
 const Profile = () => {
-   const navigation = useNavigation();
-          
-            const handleClose = () => {
-              navigation.navigate('ProfileModal');
-            };
+    const navigation = useNavigation<any>();
+
+  const openModal = () => {
+    navigation.dispatch(
+      StackActions.push('ModalStack', {
+        screen: 'Modals',
+        params: {
+          component: ProfileModal,
+        },
+      }),
+    );
+  };
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.header}>Your Profile</Text>
@@ -44,7 +51,7 @@ const Profile = () => {
         </TouchableOpacity>
       </ScrollView>
 
-      <TouchableOpacity onPress={handleClose} style={styles.logoutButton}>
+      <TouchableOpacity onPress={openModal} style={styles.logoutButton}>
         <Text style={styles.logoutText}>Profile-modal</Text>
       </TouchableOpacity>
     </SafeAreaView>

@@ -1,13 +1,20 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions } from '@react-navigation/native';
 import FeenModal from '../Modals/FeenModal';
 const CountryScreen = () => {
-   const navigation = useNavigation();
-      
-        const handleClose = () => {
-          navigation.navigate('FeenModal');
-        };
+    const navigation = useNavigation<any>();
+ 
+   const openModal = () => {
+     navigation.dispatch(
+       StackActions.push('ModalStack', {
+         screen: 'Modals',
+         params: {
+           component: FeenModal,
+         },
+       }),
+     );
+   };
 
   return (
     <View style={styles.container}>
@@ -22,7 +29,7 @@ const CountryScreen = () => {
         </Text>
       </View>
 
-      <TouchableOpacity style={styles.button}  onPress={handleClose}>
+      <TouchableOpacity style={styles.button}  onPress={openModal}>
         <Text style={styles.buttonText}> Language  modal</Text>
       </TouchableOpacity>
     </View>

@@ -1,14 +1,22 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-native';
 import FeenModal from '../Modals/FeenModal'; // adjust the path if needed
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions } from '@react-navigation/native';
 const FeedScreenDetail = () => {
   
- const navigation = useNavigation();
-    
-      const handleClose = () => {
-        navigation.navigate('FeenModal');
-      };
+const navigation = useNavigation<any>();
+ 
+   const openModal = () => {
+     navigation.dispatch(
+       StackActions.push('ModalStack', {
+         screen: 'Modals',
+         params: {
+           component: FeenModal,
+         },
+       }),
+     );
+   };
+     
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Feed Screen Detail</Text>
@@ -23,7 +31,7 @@ const FeedScreenDetail = () => {
         - Published: July 31, 2025
       </Text>
 
-      <TouchableOpacity style={styles.button} onPress={handleClose}>
+      <TouchableOpacity style={styles.button} onPress={openModal}>
         <Text style={styles.buttonText}>Feed Screen Detail</Text>
       </TouchableOpacity>
 

@@ -4,8 +4,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import About from './About';
 // import Success from '../Modals/Success';
 import FeedScreen from '../Screens/FeedScreen';
+import { useNavigation } from '@react-navigation/native';
+import { StackActions } from '@react-navigation/native';
 
-const Home = ({ navigation }: any) => {
+const Home = ({  }: any) => {
+   const navigation = useNavigation<any>();
+
+  const navigateToFeedScreen = () => {
+    navigation.dispatch(
+      StackActions.push('ScreenStack', {
+        screen: 'Screens',
+        params: {
+          component: FeedScreen,
+        },
+      }),
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -17,7 +31,7 @@ const Home = ({ navigation }: any) => {
       </View>
 
       <View style={styles.buttonContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('FeedScreen')} style={styles.primaryButton}>
+        <TouchableOpacity onPress={navigateToFeedScreen} style={styles.primaryButton}>
           <Text style={styles.buttonText}>Get Started</Text>
         </TouchableOpacity>
 

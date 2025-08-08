@@ -1,13 +1,21 @@
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation ,StackActions } from '@react-navigation/native';
 import FeedScreenDetail from './FeedScreenDetail';
 const FeedScreen = () => {
-    const navigation = useNavigation();
+     const navigation = useNavigation<any>();
     
-      const handleClose = () => {
-        navigation.navigate('FeedScreenDetail');
+      const navigateToFeedScreenDetail = () => {
+        navigation.dispatch(
+          StackActions.push('ScreenStack', {
+            screen: 'Screens',
+            params: {
+              component: FeedScreenDetail,
+            },
+          }),
+        );
       };
+    
   const feedData = [
     { id: 1, title: 'Card One', description: 'This is the description for card one.' },
     { id: 2, title: 'Card Two', description: 'This is the description for card two.' },
@@ -28,7 +36,7 @@ const FeedScreen = () => {
         ))}
       </ScrollView>
 
-      <TouchableOpacity onPress={handleClose} style={styles.button}>
+      <TouchableOpacity onPress={navigateToFeedScreenDetail} style={styles.button}>
         <Text  style={styles.buttonText}>FeedScreen</Text>
       </TouchableOpacity>
     </View>

@@ -6,16 +6,23 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-
+import { useNavigation ,StackActions } from '@react-navigation/native';
+import FeedDetailModal from './FeedDetailModal';
 const { width } = Dimensions.get('window');
 
 const FeenModal = () => {
-  const navigation = useNavigation();
-
-  const handleNavigateToFeedDetail = () => {
-    navigation.navigate('FeedDetailModal'); // Make sure this is defined in your stack
-  };
+ const navigation = useNavigation<any>();
+  
+    const openModal = () => {
+      navigation.dispatch(
+        StackActions.push('ModalStack', {
+          screen: 'Modals',
+          params: {
+            component: FeedDetailModal,
+          },
+        }),
+      );
+    };
 
   const handleClose = () => {
     navigation.goBack(); // Navigate back to the previous screen
@@ -29,7 +36,7 @@ const FeenModal = () => {
           You have successfully completed the feed action.
         </Text>
 
-        <TouchableOpacity style={styles.button} onPress={handleNavigateToFeedDetail}>
+        <TouchableOpacity style={styles.button} onPress={openModal}>
           <Text style={styles.buttonText}>Feed Modal</Text>
         </TouchableOpacity>
 
